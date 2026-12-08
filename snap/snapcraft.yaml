@@ -37,7 +37,9 @@ description: |
     purchase, no subscription
   - New installs get 7 days of PRO free
 
-  On Wayland, pointer clicks for auto zoom need one command after installing:
+  After installing, let it record sound and your webcam, and (on Wayland) see your clicks for auto zoom:
+  `sudo snap connect 4k-screen-recorder:audio-record`
+  `sudo snap connect 4k-screen-recorder:camera`
   `sudo snap connect 4k-screen-recorder:raw-input`
 
   In English, German, Spanish, French, Italian, Japanese, Dutch, Portuguese (Brazil), Turkish and Vietnamese.
@@ -75,10 +77,11 @@ apps:
       - wayland
       - unity7
       - opengl
-      - audio-record     # microphone and system sound (PulseAudio / PipeWire)
+      - audio-record     # microphone and system sound (PulseAudio / PipeWire); not auto-connected:
+                         #   sudo snap connect 4k-screen-recorder:audio-record
       - audio-playback   # the editor's sound
       - pulseaudio
-      - camera           # webcam (v4l2)
+      - camera           # webcam (v4l2); not auto-connected: sudo snap connect 4k-screen-recorder:camera
       - raw-input        # pointer clicks on Wayland (/dev/input); connect by hand:
                          #   sudo snap connect 4k-screen-recorder:raw-input
 

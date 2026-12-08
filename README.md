@@ -121,8 +121,19 @@ Recording, editing and speech recognition all run on your own computer. Your rec
 sudo snap install 4k-screen-recorder
 ```
 
-Or open **Ubuntu Software** / **App Center**, search for *4K Screen Recorder* and click Install. On Wayland, let
-it see your clicks (for automatic zooms) once with:
+Or open **Ubuntu Software** / **App Center**, search for *4K Screen Recorder* and click Install. Then let it
+record sound (your microphone and the computer's sound) and your webcam - the Snap Store doesn't allow these by
+itself:
+
+```bash
+sudo snap connect 4k-screen-recorder:audio-record
+```
+
+```bash
+sudo snap connect 4k-screen-recorder:camera
+```
+
+On Wayland, let it see your clicks (for automatic zooms) with:
 
 ```bash
 sudo snap connect 4k-screen-recorder:raw-input

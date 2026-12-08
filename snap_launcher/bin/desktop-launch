@@ -160,6 +160,14 @@ export GST_PLUGIN_SCANNER="$SNAP_DESKTOP_RUNTIME/usr/lib/$ARCH/gstreamer1.0/gstr
 export GST_REGISTRY="$SNAP_USER_DATA/.cache/gstreamer-1.0/registry.bin"
 # PulseAudio / PipeWire: the snap's client libraries
 append_dir LD_LIBRARY_PATH "$SNAP_DESKTOP_RUNTIME/usr/lib/$ARCH/pulseaudio"
+# PipeWire's own modules, plugins and config are in the snap, not where libpipewire looks for them (the base's
+# /usr, which has none): without these it can't start, and on Wayland the screen (pipewiresrc, from the desktop's
+# screen sharing) and the pointer come through PipeWire - so recording fails as it starts
+if [ -d "$SNAP_DESKTOP_RUNTIME/usr/lib/$ARCH/pipewire-0.3" ]; then
+  export PIPEWIRE_MODULE_DIR="$SNAP_DESKTOP_RUNTIME/usr/lib/$ARCH/pipewire-0.3"
+  export SPA_PLUGIN_DIR="$SNAP_DESKTOP_RUNTIME/usr/lib/$ARCH/spa-0.2"
+  export PIPEWIRE_CONFIG_DIR="$SNAP_DESKTOP_RUNTIME/usr/share/pipewire"
+fi
 # ffmpeg's libraries (blas/lapack live in their own folders on Ubuntu)
 append_dir LD_LIBRARY_PATH "$SNAP_DESKTOP_RUNTIME/usr/lib/$ARCH/blas"
 append_dir LD_LIBRARY_PATH "$SNAP_DESKTOP_RUNTIME/usr/lib/$ARCH/lapack"
