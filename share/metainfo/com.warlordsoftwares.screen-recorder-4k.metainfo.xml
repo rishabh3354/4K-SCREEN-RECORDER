@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+	<id>com.warlordsoftwares.screen-recorder-4k</id>
+	<metadata_license>CC0-1.0</metadata_license>
+	<project_license>LicenseRef-proprietary=https://github.com/rishabh3354/4K-SCREEN-RECORDER/blob/main/share/license/LICENSE</project_license>
+	<developer id="com.warlordsoftwares">
+		<name translate="no">Warlord Softwares</name>
+	</developer>
+	<branding>
+		<color type="primary" scheme_preference="light">#FDECEC</color>
+		<color type="primary" scheme_preference="dark">#5C1F22</color>
+	</branding>
+	<name>4K Screen Recorder</name>
+	<summary>Screen recorder and video editor</summary>
+	<summary xml:lang="de">Bildschirmrekorder und Videoeditor</summary>
+	<summary xml:lang="es">Grabador de pantalla y editor de vídeo</summary>
+	<summary xml:lang="fr">Enregistreur d'écran et éditeur vidéo</summary>
+	<summary xml:lang="it">Registratore dello schermo ed editor video</summary>
+	<summary xml:lang="ja">画面録画と動画編集</summary>
+	<summary xml:lang="nl">Schermrecorder en video-editor</summary>
+	<summary xml:lang="pt_BR">Gravador de tela e editor de vídeo</summary>
+	<summary xml:lang="tr">Ekran kaydedici ve video düzenleyici</summary>
+	<summary xml:lang="vi">Quay màn hình và chỉnh sửa video</summary>
+	<description>
+		<p>4K Screen Recorder is a screen recorder and video editor in one app. Record your whole screen or one window with your voice, the computer's sound and your webcam, then turn the recording into a polished video with smooth zooms that follow your pointer, captions, cuts and a background. Export an MP4 up to 4K at 60 frames a second, or a GIF, with no watermark.</p>
+		<p>It's made for tutorials, product demos, online lessons, bug reports and presentations. Recording, editing and speech recognition all run on your computer, on X11 and Wayland, and your recordings are never uploaded.</p>
+		<p>Record</p>
+		<ul>
+			<li>A whole screen or one window, at 30 or 60 frames a second</li>
+			<li>Microphone and system sound, each on its own track, and your webcam alongside</li>
+			<li>A countdown, pause and resume, and recording at a set time</li>
+			<li>A key that marks a zoom where the pointer is, while you record</li>
+		</ul>
+		<p>Edit</p>
+		<ul>
+			<li>Auto zoom: zooms added where you clicked, following the pointer with smooth motion</li>
+			<li>Captions made from your voice, in eight styles, and .srt subtitle files</li>
+			<li>Edit the video by editing the text of what was said; remove pauses and filler words</li>
+			<li>Cut, speed up or slow down any part; text, arrows, shapes, blurs, title cards and chapters</li>
+			<li>A bigger, smoother pointer with click effects; backgrounds, rounded corners, shadows and a webcam bubble</li>
+			<li>Join several clips, undo anything, and change every keyboard shortcut</li>
+		</ul>
+		<p>Export</p>
+		<ul>
+			<li>MP4, WebM or MOV up to 4K at 60 frames a second, a GIF, or the sound alone as MP3 or WAV</li>
+			<li>Ready-made settings for YouTube, social posts, Shorts and Reels, and chat</li>
+		</ul>
+		<p>Free and PRO</p>
+		<ul>
+			<li>Free: record for as long as you like and export up to 720p at 30 frames a second, with no watermark</li>
+			<li>PRO adds auto zoom, captions, 1080p and 4K, 60 frames a second, every background and effect, and more, as a one-time purchase</li>
+			<li>New installs get 7 days of PRO free</li>
+		</ul>
+		<p>In English, German, Spanish, French, Italian, Japanese, Dutch, Portuguese (Brazil), Turkish and Vietnamese.</p>
+	</description>
+	<launchable type="desktop-id">com.warlordsoftwares.screen-recorder-4k.desktop</launchable>
+	<categories>
+		<category>AudioVideo</category>
+		<category>Video</category>
+	</categories>
+	<keywords>
+		<keyword>screen recorder</keyword>
+		<keyword>screen recording</keyword>
+		<keyword>screencast</keyword>
+		<keyword>record screen</keyword>
+		<keyword>screen capture</keyword>
+		<keyword>video editor</keyword>
+		<keyword>webcam</keyword>
+		<keyword>captions</keyword>
+		<keyword>subtitles</keyword>
+		<keyword>zoom</keyword>
+		<keyword>tutorial</keyword>
+		<keyword>demo</keyword>
+		<keyword>gif</keyword>
+		<keyword>4k</keyword>
+	</keywords>
+	<screenshots>
+		<screenshot type="default">
+			<caption>The editor: a recording with a background, captions and zooms</caption>
+			<image type="source" width="1600" height="1000">https://raw.githubusercontent.com/rishabh3354/4K-SCREEN-RECORDER/main/share/screenshots/window/1_editor.png</image>
+		</screenshot>
+		<screenshot>
+			<caption>A zoom that follows the pointer, on the timeline</caption>
+			<image type="source" width="1600" height="1000">https://raw.githubusercontent.com/rishabh3354/4K-SCREEN-RECORDER/main/share/screenshots/window/2_zoom.png</image>
+		</screenshot>
+		<screenshot>
+			<caption>Captions made from your voice, in a bold style</caption>
+			<image type="source" width="1600" height="1000">https://raw.githubusercontent.com/rishabh3354/4K-SCREEN-RECORDER/main/share/screenshots/window/3_captions.png</image>
+		</screenshot>
+		<screenshot>
+			<caption>Choosing what to record: screen or window, microphone, system sound and webcam</caption>
+			<image type="source" width="1600" height="1000">https://raw.githubusercontent.com/rishabh3354/4K-SCREEN-RECORDER/main/share/screenshots/window/4_record.png</image>
+		</screenshot>
+		<screenshot>
+			<caption>Exporting an MP4 in 4K at 60 frames a second</caption>
+			<image type="source" width="1600" height="1000">https://raw.githubusercontent.com/rishabh3354/4K-SCREEN-RECORDER/main/share/screenshots/window/5_export.png</image>
+		</screenshot>
+	</screenshots>
+	<url type="homepage">https://warlordsoftwares.com/apps/linux-apps/</url>
+	<url type="bugtracker">https://github.com/rishabh3354/4K-SCREEN-RECORDER/issues</url>
+	<url type="contact">https://warlordsoftwares.com/contact-us/</url>
+	<url type="donation">https://www.paypal.com/paypalme/rishabh3354/5</url>
+	<url type="vcs-browser">https://github.com/rishabh3354/4K-SCREEN-RECORDER</url>
+	<content_rating type="oars-1.1"/>
+	<supports>
+		<control>pointing</control>
+		<control>keyboard</control>
+	</supports>
+	<requires>
+		<display_length compare="ge">768</display_length>
+	</requires>
+	<releases>
+		<release version="2026.12.1" date="2026-12-01">
+			<description>
+				<p>First release.</p>
+			</description>
+		</release>
+	</releases>
+</component>

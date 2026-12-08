@@ -1,0 +1,148 @@
+name: 4k-screen-recorder
+base: core22
+version: '2026.12.1'
+title: 4K Screen Recorder
+summary: Screen recorder and video editor - record, zoom, caption, export in 4K
+description: |
+  **4K Screen Recorder is a screen recorder and video editor in one app.** Record your whole screen or one
+  window with your voice, the computer's sound and your webcam, then turn the recording into a polished video:
+  smooth zooms that follow your pointer, captions, cuts, a background and a webcam bubble. Export an MP4 up to
+  4K at 60 fps, or a GIF, with no watermark.
+
+  Made for tutorials, product demos, online lessons, bug reports and presentations. Recording, editing and
+  speech recognition all run on your computer, on X11 and Wayland - your recordings are never uploaded.
+
+  **Record your screen**
+  - A whole screen or one window, at 30 or 60 fps
+  - Screen recording with audio: microphone and system sound, each on its own track
+  - Webcam in a corner of the video, round or square
+  - A countdown, pause and resume, and recording at a set time
+  - A key that marks a zoom where the pointer is, while you record
+
+  **Edit the video**
+  - Auto zoom: zooms added where you clicked, following the pointer with smooth motion
+  - Captions made from your voice in eight styles, and .srt subtitle files
+  - Edit the video by editing the text of what was said; remove pauses and filler words
+  - Cut, speed up or slow down any part; text, arrows, shapes, blurs, title cards and chapters
+  - A bigger, smoother pointer with click effects and motion blur
+  - Backgrounds, padding, rounded corners and shadows; join several clips
+
+  **Export**
+  - MP4, WebM or MOV up to 4K at 60 fps, a GIF, or the sound alone as MP3 or WAV
+  - Ready-made settings for YouTube, social posts, Shorts and Reels, and chat
+
+  **Free and PRO**
+  - Free: record for as long as you like and export up to 720p at 30 fps, with no watermark
+  - PRO adds auto zoom, captions, 1080p and 4K, 60 fps, every background and effect, and more - a one-time
+    purchase, no subscription
+  - New installs get 7 days of PRO free
+
+  On Wayland, pointer clicks for auto zoom need one command after installing:
+  `sudo snap connect 4k-screen-recorder:raw-input`
+
+  In English, German, Spanish, French, Italian, Japanese, Dutch, Portuguese (Brazil), Turkish and Vietnamese.
+website: https://warlordsoftwares.com/apps/linux-apps/
+contact: https://warlordsoftwares.com/contact-us/
+issues: https://github.com/rishabh3354/4K-SCREEN-RECORDER/issues
+donation: https://www.paypal.com/paypalme/rishabh3354/5
+license: Proprietary
+grade: stable
+confinement: strict
+
+icon: snap/gui/icon.png
+
+architectures:
+  - build-on: [amd64]
+
+environment:
+  SNAP_DESKTOP_RUNTIME: $SNAP
+
+apps:
+  4k-screen-recorder:
+    command: bin/desktop-launch $SNAP/bin/4k-screen-recorder
+    desktop: usr/share/applications/4k-screen-recorder.desktop
+    environment:
+      APP_PLATFORM: "SNAP"
+    plugs:
+      - home
+      - removable-media
+      - network
+      - network-status
+      - desktop
+      - desktop-legacy
+      - gsettings
+      - x11
+      - wayland
+      - unity7
+      - opengl
+      - audio-record     # microphone and system sound (PulseAudio / PipeWire)
+      - audio-playback   # the editor's sound
+      - pulseaudio
+      - camera           # webcam (v4l2)
+      - raw-input        # pointer clicks on Wayland (/dev/input); connect by hand:
+                         #   sudo snap connect 4k-screen-recorder:raw-input
+
+plugs:
+  gtk-3-themes:
+    interface: content
+    target: $SNAP/data-dir/themes
+    default-provider: gtk-common-themes
+  icon-themes:
+    interface: content
+    target: $SNAP/data-dir/icons
+    default-provider: gtk-common-themes
+  sound-themes:
+    interface: content
+    target: $SNAP/data-dir/sounds
+    default-provider: gtk-common-themes
+
+parts:
+  snap-launcher:
+    plugin: dump
+    source: snap_launcher/
+    override-build: |
+      craftctl default
+      sed -i 's|Icon=.*|Icon=${SNAP}/meta/gui/icon.png|g' ${SNAPCRAFT_PART_SRC}/4k-screen-recorder.desktop
+      mkdir -p ${SNAPCRAFT_PART_INSTALL}/usr/share/applications/
+      cp -f ${SNAPCRAFT_PART_SRC}/4k-screen-recorder.desktop ${SNAPCRAFT_PART_INSTALL}/usr/share/applications/
+      rm -f ${SNAPCRAFT_PART_INSTALL}/4k-screen-recorder.desktop
+    prime:
+      - -4k-screen-recorder.desktop
+
+  # the programs recording and export run: gst-launch-1.0 with the capture, sound, webcam and H.264 plugins,
+  # ffmpeg / ffprobe (joining parts, export), pactl (the sound devices)
+  helpers:
+    plugin: nil
+    stage-packages:
+      - gstreamer1.0-tools
+      - gstreamer1.0-plugins-base
+      - gstreamer1.0-plugins-good
+      - gstreamer1.0-plugins-bad
+      - gstreamer1.0-plugins-ugly
+      - gstreamer1.0-pulseaudio
+      - gstreamer1.0-pipewire
+      - gstreamer1.0-x
+      - ffmpeg
+      - pulseaudio-utils
+      - libpipewire-0.3-0
+      - libpulse0
+      - libxdamage1
+      - libxfixes3
+      - libxtst6
+    prime:
+      - -usr/share/doc
+      - -usr/share/man
+      - -usr/share/lintian
+
+  screen-recorder-binary:
+    plugin: dump
+    source: https://warlordsoftwares.com/static/app_builds/snap/4K-SCREEN-RECORDER.tar.gz
+    source-type: tar
+    override-build: |
+      # the archive holds the PyInstaller folder 4K-SCREEN-RECORDER/ (snapcraft may or may not unwrap it)
+      SRC=.
+      [ -d 4K-SCREEN-RECORDER ] && SRC=4K-SCREEN-RECORDER
+      mkdir -p ${SNAPCRAFT_PART_INSTALL}/opt/4k-screen-recorder ${SNAPCRAFT_PART_INSTALL}/bin
+      cp -a ${SRC}/. ${SNAPCRAFT_PART_INSTALL}/opt/4k-screen-recorder/
+      chmod +x ${SNAPCRAFT_PART_INSTALL}/opt/4k-screen-recorder/4K-SCREEN-RECORDER
+      ln -sf ../opt/4k-screen-recorder/4K-SCREEN-RECORDER ${SNAPCRAFT_PART_INSTALL}/bin/4k-screen-recorder
