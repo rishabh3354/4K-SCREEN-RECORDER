@@ -255,3 +255,4 @@ AppImage runs on any 64-bit Linux from 2020 on (glibc 2.31 or newer).
 
 © 2026 Warlord Softwares
 
+
