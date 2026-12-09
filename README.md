@@ -254,3 +254,4 @@ AppImage runs on any 64-bit Linux from 2020 on (glibc 2.31 or newer).
 - More apps: [warlordsoftwares.com](https://warlordsoftwares.com/apps/linux-apps/)
 
 © 2026 Warlord Softwares
+
